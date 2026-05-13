@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soporte TI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --border: #E4E2DC;
+    --border-hover: #C8C5BC;
+    --text: #1A1916;
+    --muted: #6B6860;
+    --accent: #1A1916;
+    --accent-fg: #FFFFFF;
+    --blue-bg: #E8F0FE; --blue-text: #1A4BAF;
+    --green-bg: #E6F4EA; --green-text: #1B6B3A;
+    --amber-bg: #FEF3E2; --amber-text: #8B4F00;
+    --red-bg: #FDECEA; --red-text: #9B1C1C;
+    --gray-bg: #F0EEE9; --gray-text: #4B4A47;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon {
+    width: 30px; height: 30px;
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; }
+  .logo-name { font-weight: 600; font-size: 15px; letter-spacing: -0.3px; }
+  .logo-sub { font-size: 13px; color: var(--muted); margin-left: 2px; }
+
+  nav { display: flex; gap: 2px; }
+  .nav-btn {
+    padding: 6px 14px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    border: none; background: transparent; color: var(--muted);
+    font-family: 'DM Sans', sans-serif; transition: all .15s;
+  }
+  .nav-btn:hover { background: var(--bg); color: var(--text); }
+  .nav-btn.active { background: var(--bg); color: var(--text); }
+
+  /* ── Layout ── */
+  main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── Form page ── */
+  .form-header { margin-bottom: 1.5rem; }
+  .form-header h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.4px; }
+  .form-header p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+  }
+
+  .form-section { margin-bottom: 1.5rem; }
+  .form-section-title {
+    font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--muted); margin-bottom: 1rem;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: 1 / -1; }
+
+  label { font-size: 13px; font-weight: 500; color: var(--text); }
+  label span { color: var(--muted); font-weight: 400; margin-left: 3px; }
+
+  input[type="text"], input[type="email"], select, textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color .15s, background .15s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--border-hover);
+    background: var(--surface);
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  select { appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B6860' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+  }
+  input::placeholder, textarea::placeholder { color: #B0AEA8; }
+
+  .priority-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .priority-opt { 
+    cursor: pointer;
+    display: flex; 
+    flex-direction: column; 
+    gap: 3px;
+    padding: 10px 12px; 
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm); 
+    transition: all .15s; 
+    background: var(--bg);
+  }
+  .priority-opt input { display: none; }
+  .priority-opt:hover { border-color: var(--border-hover); }
+  .priority-opt input:checked { }
+  .priority-opt > input:checked ~ * { 
+    color: var(--text);
+  }
+  /* Efecto visual cuando está seleccionado */
+  .priority-opt:has(input:checked) {
+    border-color: var(--text);
+    background: var(--surface);
+  }
+  .prio-name { font-size: 13px; font-weight: 500; }
+  .prio-desc { font-size: 12px; color: var(--muted); }
+
+  .btn-submit {
+    width: 100%; padding: 11px;
+    background: var(--accent); color: var(--accent-fg);
+    border: none; border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500;
+    cursor: pointer; transition: opacity .15s; margin-top: 1.5rem;
+    letter-spacing: -0.2px;
+  }
+  .btn-submit:hover { opacity: 0.85; }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .alert {
+    padding: 12px 16px; border-radius: var(--radius-sm);
+    font-size: 14px; margin-top: 1rem; display: none;
+  }
+  .alert-success { background: var(--green-bg); color: var(--green-text); border: 1px solid #B7DFBF; }
+  .alert-error { background: var(--red-bg); color: var(--red-text); border: 1px solid #F5C6C6; }
+
+  /* ── Dashboard page ── */
+  .dash-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .dash-header h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.4px; }
+  .btn-export {
+    padding: 7px 14px; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--surface);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    cursor: pointer; color: var(--text); transition: all .15s;
+  }
+  .btn-export:hover { border-color: var(--border-hover); background: var(--bg); }
+
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1rem;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-value { font-size: 26px; font-weight: 600; margin-top: 4px; letter-spacing: -1px; font-family: 'DM Mono', monospace; }
+  .stat-value.blue { color: var(--blue-text); }
+  .stat-value.amber { color: var(--amber-text); }
+  .stat-value.green { color: var(--green-text); }
+  .stat-value.red { color: var(--red-text); }
+
+  .filters { display: flex; gap: 6px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .filter-chip {
+    padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: 500;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    cursor: pointer; transition: all .15s; font-family: 'DM Sans', sans-serif;
+  }
+  .filter-chip:hover { border-color: var(--border-hover); color: var(--text); }
+  .filter-chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+  .ticket-list { display: flex; flex-direction: column; gap: 8px; }
+  .ticket {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1rem 1.25rem;
+    transition: border-color .15s;
+  }
+  .ticket:hover { border-color: var(--border-hover); }
+
+  .ticket-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .ticket-info { flex: 1; min-width: 0; }
+  .ticket-subject { font-weight: 500; font-size: 14px; margin-bottom: 2px; }
+  .ticket-meta { font-size: 13px; color: var(--muted); }
+  .ticket-id { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+
+  .ticket-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+  .ticket-date { font-size: 12px; color: var(--muted); }
+
+  .ticket-body { font-size: 13px; color: var(--muted); margin: 8px 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .ticket-footer { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+
+  .badge {
+    display: inline-block; padding: 2px 9px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+  }
+  .badge-cat { background: var(--gray-bg); color: var(--gray-text); }
+  .badge-alta { background: var(--red-bg); color: var(--red-text); }
+  .badge-media { background: var(--amber-bg); color: var(--amber-text); }
+  .badge-baja { background: var(--green-bg); color: var(--green-text); }
+
+  .status-sel {
+    padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 500;
+    border: 1px solid var(--border); cursor: pointer; font-family: 'DM Sans', sans-serif;
+    appearance: none; background-repeat: no-repeat; background-position: right 8px center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%236B6860' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    padding-right: 22px;
+  }
+  .status-abierto { background-color: var(--blue-bg); color: var(--blue-text); border-color: #B8D0F8; }
+  .status-proceso { background-color: var(--amber-bg); color: var(--amber-text); border-color: #F5D98A; }
+  .status-resuelto { background-color: var(--green-bg); color: var(--green-text); border-color: #B7DFBF; }
+
+  .empty {
+    text-align: center; padding: 3.5rem 1rem;
+    color: var(--muted); font-size: 14px;
+  }
+  .empty-icon { font-size: 32px; margin-bottom: 12px; }
+
+  @media (max-width: 600px) {
+    main { padding: 1.5rem 1rem; }
+    header { padding: 0 1rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .priority-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .stats .stat:nth-child(4), .stats .stat:nth-child(5) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+    </div>
+    <div>
+      <span class="logo-name">Soporte TI</span>
+      <span class="logo-sub">·</span>
+    </div>
+  </div>
+  <nav>
+    <button class="nav-btn active" onclick="showPage('form', this)">Nueva solicitud</button>
+    <!-- Solo visible con ?panel en la URL -->
+    <button class="nav-btn" id="btn-panel" style="display:none" onclick="showPage('dash', this)">Panel de control</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ── FORMULARIO ── -->
+  <div id="page-form" class="page active">
+    <div class="form-header">
+      <h1>Solicitud de soporte</h1>
+      <p>Completa el formulario y el equipo de TI te contactará a la brevedad.</p>
+    </div>
+    <div class="card">
+
+      <div class="form-section">
+        <div class="form-section-title">Datos del solicitante</div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Nombre completo</label>
+            <input type="text" id="f-nombre" placeholder="Tu nombre">
+          </div>
+          <div class="form-field">
+            <label>Centro de producción</label>
+            <input type="text" id="f-centro" placeholder="Ej: La esmeralda">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Detalle del problema</div>
+        <div class="form-grid">
+          <div class="form-field full">
+            <label>Asunto</label>
+            <input type="text" id="f-asunto" placeholder="Ej: No enciende el computador">
+          </div>
+          <div class="form-field">
+            <label>Categoría</label>
+            <select id="f-categoria">
+              <option value="">Seleccionar...</option>
+              <option>Hardware</option>
+              <option>Software / Aplicaciones</option>
+              <option>Conectividad / Red</option>
+              <option>Correo electrónico</option>
+              <option>Accesos y contraseñas</option>
+              <option>Impresoras</option>
+              <option>Teléfonos / Comunicaciones</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label>Descripción</label>
+            <textarea id="f-desc" placeholder="Describe el problema con el mayor detalle posible. ¿Cuándo inició? ¿Qué intentaste hacer?"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Prioridad</div>
+        <div class="priority-grid">
+          <label class="priority-opt">
+            <input type="radio" name="prioridad" value="Baja" checked>
+            <span class="prio-name">Baja</span>
+            <span class="prio-desc">Sin urgencia, puedo esperar</span>
+          </label>
+          <label class="priority-opt">
+            <input type="radio" name="prioridad" value="Media">
+            <span class="prio-name">Media</span>
+            <span class="prio-desc">Afecta mi trabajo parcialmente</span>
+          </label>
+          <label class="priority-opt">
+            <input type="radio" name="prioridad" value="Alta">
+            <span class="prio-name">Alta</span>
+            <span class="prio-desc">Trabajo completamente detenido</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn-submit" id="btn-submit" onclick="submitTicket()">Enviar solicitud</button>
+      <div class="alert alert-success" id="msg-ok">✓ Solicitud enviada correctamente. El equipo de TI la recibirá pronto.</div>
+      <div class="alert alert-error" id="msg-err"></div>
+    </div>
+  </div>
+
+  <!-- ── DASHBOARD ── -->
+  <div id="page-dash" class="page">
+    <div class="dash-header">
+      <h1>Panel de control</h1>
+      <button class="btn-export" onclick="exportCSV()">Exportar CSV</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="filters" id="filters">
+      <button class="filter-chip active" onclick="setFilter('todos', this)">Todos</button>
+      <button class="filter-chip" onclick="setFilter('Abierto', this)">Abiertos</button>
+      <button class="filter-chip" onclick="setFilter('En proceso', this)">En proceso</button>
+      <button class="filter-chip" onclick="setFilter('Resuelto', this)">Resueltos</button>
+      <button class="filter-chip" onclick="setFilter('Alta', this)">Alta prioridad</button>
+    </div>
+
+    <div class="ticket-list" id="ticket-list"></div>
+  </div>
+
+</main>
+
+<script>
+// ── CONFIGURACIÓN ──────────────────────────────────────────────
+const API_URL = 'http://localhost:3000/api/tickets';
+// ──────────────────────────────────────────────────────────────
+
+let tickets = [];
+let activeFilter = 'todos';
+
+// Mostrar panel solo si la URL tiene ?panel
+if (new URLSearchParams(window.location.search).has('panel')) {
+  document.getElementById('btn-panel').style.display = '';
+}
+
+function genId() {
+  return 'TI-' + Date.now().toString(36).toUpperCase().slice(-6);
+}
+
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'dash') renderDash();
+}
+
+async function submitTicket() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const centro = document.getElementById('f-centro').value.trim();
+  const asunto = document.getElementById('f-asunto').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  const msgOk = document.getElementById('msg-ok');
+  const msgErr = document.getElementById('msg-err');
+  const btn = document.getElementById('btn-submit');
+
+  msgOk.style.display = 'none';
+  msgErr.style.display = 'none';
+
+  if (!nombre || !centro || !asunto || !desc) {
+    msgErr.textContent = '⚠ Por favor completa los campos: nombre, centro de producción, asunto y descripción.';
+    msgErr.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  const now = new Date();
+  const prioridad = document.querySelector('input[name="prioridad"]:checked')?.value || 'Media';
+
+  const ticket = {
+    'ID': genId(),
+    'Fecha': now.toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' }),
+    'Hora': now.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }),
+    'Nombre': nombre,
+    'Centro de producción': centro,
+    'Asunto': asunto,
+    'Categoría': document.getElementById('f-categoria').value,
+    'Prioridad': prioridad,
+    'Descripción': desc
+  };
+
+
+  try {
+    const resp = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(ticket)
+    });
+    if (!resp.ok) throw new Error('Error al enviar');
+    msgOk.style.display = 'block';
+    ['f-nombre','f-centro','f-asunto','f-desc'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('f-categoria').value = '';
+    document.querySelector('input[name="prioridad"][value="Baja"]').checked = true;
+    setTimeout(() => msgOk.style.display = 'none', 5000);
+  } catch(err) {
+    msgErr.textContent = '⚠ Error al enviar. Verificá tu conexión e intentá de nuevo.';
+    msgErr.style.display = 'block';
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Enviar solicitud';
+}
+
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTickets();
+}
+
+async function changeStatus(id, val) {
+  const t = tickets.find(t => t['ID'] === id);
+  if (t) {
+    t['Estado'] = val;
+    await fetch(`${API_URL}/${id}/estado`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ estado: val })
+    });
+    renderStats();
+    renderTickets();
+  }
+}
+
+function statusClass(s) {
+  if (s === 'Abierto') return 'status-abierto';
+  if (s === 'En proceso') return 'status-proceso';
+  return 'status-resuelto';
+}
+
+function renderStats() {
+  const abiertos = tickets.filter(t => t['Estado'] === 'Abierto').length;
+  const proceso = tickets.filter(t => t['Estado'] === 'En proceso').length;
+  const resueltos = tickets.filter(t => t['Estado'] === 'Resuelto').length;
+  const altas = tickets.filter(t => t['Prioridad'] === 'Alta').length;
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="stat-label">Total</div><div class="stat-value">${tickets.length}</div></div>
+    <div class="stat"><div class="stat-label">Abiertos</div><div class="stat-value blue">${abiertos}</div></div>
+    <div class="stat"><div class="stat-label">En proceso</div><div class="stat-value amber">${proceso}</div></div>
+    <div class="stat"><div class="stat-label">Resueltos</div><div class="stat-value green">${resueltos}</div></div>
+    <div class="stat"><div class="stat-label">Alta prioridad</div><div class="stat-value red">${altas}</div></div>
+  `;
+}
+
+function renderTickets() {
+  let list = tickets;
+  if (activeFilter === 'Alta') list = tickets.filter(t => t['Prioridad'] === 'Alta');
+  else if (activeFilter !== 'todos') list = tickets.filter(t => t['Estado'] === activeFilter);
+
+  const el = document.getElementById('ticket-list');
+  if (list.length === 0) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">📭</div>No hay tickets en esta categoría.</div>';
+    return;
+  }
+
+  el.innerHTML = list.map(t => `
+    <div class="ticket">
+      <div class="ticket-top">
+        <div class="ticket-info">
+          <div class="ticket-subject">${t['Asunto']}</div>
+          <div class="ticket-meta">${t['Nombre']}${t['Centro de producción'] ? ' · ' + t['Centro de producción'] : ''}</div>
+        </div>
+        <div class="ticket-right">
+          <div class="ticket-date">${t['Fecha']} ${t['Hora']}</div>
+          <div class="ticket-id">${t['ID']}</div>
+        </div>
+      </div>
+      <div class="ticket-body">${t['Descripción']}</div>
+      <div class="ticket-footer">
+        ${t['Categoría'] ? `<span class="badge badge-cat">${t['Categoría']}</span>` : ''}
+        <span class="badge badge-${(t['Prioridad'] || '').toLowerCase()}">${t['Prioridad']}</span>
+        <select class="status-sel ${statusClass(t['Estado'])}" onchange="changeStatus('${t['ID']}', this.value)">
+          <option ${t['Estado']==='Abierto'?'selected':''}>Abierto</option>
+          <option ${t['Estado']==='En proceso'?'selected':''}>En proceso</option>
+          <option ${t['Estado']==='Resuelto'?'selected':''}>Resuelto</option>
+        </select>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function renderDash() {
+  renderStats();
+  document.getElementById('ticket-list').innerHTML = '<div class="empty">Cargando tickets...</div>';
+  try {
+    const resp = await fetch(API_URL);
+    tickets = await resp.json();
+    renderStats();
+    renderTickets();
+  } catch(err) {
+    document.getElementById('ticket-list').innerHTML = '<div class="empty">Error al cargar. Verificá la conexión.</div>';
+  }
+}
+
+async function exportCSV() {
+  try {
+    const resp = await fetch(`${API_URL}/export/csv`);
+    if (!resp.ok) throw new Error('Error al exportar');
+    const blob = await resp.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'tickets_ti_' + new Date().toISOString().slice(0,10) + '.csv';
+    a.click();
+  } catch (err) {
+    alert('Error al exportar CSV.');
+  }
+}
+</script>
+</body>
+</html>
